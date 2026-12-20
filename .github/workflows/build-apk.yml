@@ -10,6 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Ekstrak project dari ZIP
         run: unzip -q ./*.zip
+      - name: Perbaiki versi plugin
+        run: sed -i 's/2\.0\.20-1\.0\.25/2.0.21-1.0.25/g; s/"2\.0\.20"/"2.0.21"/g' WMS-Gudang/build.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
