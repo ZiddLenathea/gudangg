@@ -16,6 +16,7 @@ jobs:
           sed -i 's/2\.0\.20/2.0.21/g' build.gradle.kts
           sed -i 's|id("com.google.devtools.ksp") version "[^"]*" apply false|id("org.jetbrains.kotlin.kapt") version "2.0.21" apply false|' build.gradle.kts
           sed -i 's|id("com.google.devtools.ksp")|id("org.jetbrains.kotlin.kapt")|; s|ksp("androidx.room:room-compiler:2.6.1")|kapt("androidx.room:room-compiler:2.6.1")|' app/build.gradle.kts
+          sed -i 's/^interface Dao {/interface WmsDao {/; s/abstract fun dao(): Dao/abstract fun dao(): WmsDao/' app/src/main/java/com/wmsgudang/Data.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
